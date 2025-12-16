@@ -18,7 +18,7 @@ function Navbar() {
 
           <NavLink to="/predict" className={({ isActive }) => isActive ? styles.active : ""}>Dự đoán</NavLink>
           <NavLink to="/history" className={({ isActive }) => isActive ? styles.active : ""}>Lịch sử </NavLink>
-          <NavLink to="/suggest" className={({ isActive }) => isActive ? styles.active : ""}>Gợi ý</NavLink>
+          
     
         </div>
 

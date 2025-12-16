@@ -8,7 +8,8 @@ import Info from "./component/Info";
 import Login from "./component/Log_in";
 import Register from "./component/Register";
 import Predict from "./component/Predict";
-// import History from "./component/History";
+import HistoryPage from "./component/HistoryPage";
+
 
 function App() {
   return (
@@ -18,7 +19,8 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="info" element={<Info />} />
         <Route path="predict" element={<Predict />} />
-        <Route path="history" element={<History />} /> */
+        <Route path="history" element={<HistoryPage />} />
+        
       </Route>
 
       {/* Layout login/register */}

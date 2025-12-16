@@ -27,9 +27,32 @@ export default function Login() {
         return;
       }
 
-      login({ token: data.token, username });
-      alert("Đăng nhập thành công!");
-      navigate("/");
+      //  lưu token
+localStorage.setItem("token", data.token);
+
+// gọi /api/me để lấy user
+const meRes = await fetch("http://localhost:3000/api/me", {
+  headers: { Authorization: `Bearer ${data.token}` },
+});
+
+const meData = await meRes.json();
+
+if (!meRes.ok) {
+  alert(meData.message || "Không lấy được thông tin user");
+  return;
+}
+
+localStorage.setItem("user", JSON.stringify(meData.user)); // {id, username, email}
+
+login({
+  token: data.token,
+  user: meData.user,
+});
+
+alert("Đăng nhập thành công!");
+
+navigate("/");
+
     } catch (err) {
       console.error(err);
       alert("Lỗi kết nối server");

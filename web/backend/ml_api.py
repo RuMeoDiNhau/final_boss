@@ -17,7 +17,6 @@ FEATURES = [
     'MentHlth','PhysHlth','DiffWalk','Sex','Age','Education','Income'
 ]
 
-# Chỉ khai báo những field frontend sẽ gửi
 class Input(BaseModel):
     Sex: int | None = None
     Age: int | None = None
@@ -26,6 +25,21 @@ class Input(BaseModel):
     HighChol: int | None = None
     Smoker: int | None = None
     PhysActivity: int | None = None
+    Fruits: int | None = None
+    Veggies: int | None = None
+    MentHlth: int | None = None
+    GenHlth: int | None = None
+    PhysHlth: int | None = None
+    Education: int | None = None
+    Income: int | None = None
+    Stroke: int | None = None
+    HeartDiseaseorAttack: int | None = None
+    CholCheck: int | None = None
+    AnyHealthcare: int | None = None
+    NoDocbcCost: int | None = None
+    DiffWalk: int | None = None
+    HvyAlcoholConsump: int | None = None
+
 
 @app.post("/predict")
 def predict(inp: Input):
